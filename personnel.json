@@ -1,45 +1,4 @@
 {
-  "lastUpdated": "2026-11-30T03:16:09.592Z",
-  "records": [
-    {
-      "id": "rec_mx2p3u4s_fqj8k",
-      "site": "WRNMMC",
-      "name": "Wyn, Mark",
-      "role": "Test A",
-      "title": "",
-      "startDate": "",
-      "employmentType": "GS",
-      "status": "Active"
-    },
-    {
-      "id": "rec_mx2p3u4s_cbclr",
-      "site": "WRNMMC",
-      "name": "Krajnik, Sarah",
-      "role": "Test B",
-      "title": "",
-      "startDate": "",
-      "employmentType": "GS",
-      "status": "Active"
-    },
-    {
-      "id": "rec_mx2p4p95_q34x9",
-      "site": "WRNMMC",
-      "name": "krajnik, Sarah",
-      "role": "Test C",
-      "title": "",
-      "startDate": "",
-      "employmentType": "GS",
-      "status": "Active"
-    },
-    {
-      "id": "rec_mx2p4p95_xlgpo",
-      "site": "WRNMMC",
-      "name": "Krajnik, Sarah",
-      "role": "Test B",
-      "title": "",
-      "startDate": "",
-      "employmentType": "GS",
-      "status": "Active"
-    }
-  ]
+  "lastUpdated": "2026-11-30T03:20:32.971Z",
+  "records": []
 }
