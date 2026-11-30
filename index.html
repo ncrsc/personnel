@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NCRSC Personnel Summary &amp; Accreditation Roster</title>
+  <style>
+    :root {
+      --bg: #f8f6f1;
+      --surface: #ffffff;
+      --surface-alt: #f2efe9;
+      --border: #d6d0c4;
+      --text: #1f2421;
+      --muted: #5c635e;
+      --primary: #1b4332;
+      --accent: #2d6a4f;
+      --ok-bg: #eaf4ef;
+      --warn: #9c6615;
+      --warn-bg: #fef8ec;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    header h1 {
+      margin: 0 0 4px 0;
+      font-size: 1.4rem;
+      color: var(--primary);
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .meta-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn:hover { background: #e6e1d6; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px 18px;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      margin: 0 0 14px 0;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th.num, td.num {
+      text-align: center;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tr.total-row td {
+      background: var(--surface-alt);
+      font-weight: 700;
+      border-top: 2px solid var(--border);
+      border-bottom: 2px solid var(--border);
+    }
+
+    details.roster-accordion {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+
+    details.roster-accordion summary {
+      padding: 16px 24px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    details.roster-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.roster-accordion summary::after {
+      content: "+ Expand Roster";
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 4px;
+      color: var(--text);
+    }
+
+    details.roster-accordion[open] summary::after {
+      content: "− Collapse Roster";
+    }
+
+    details.roster-accordion[open] summary {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .accordion-body {
+      padding: 20px 24px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .filter-bar select,
+    .filter-bar input {
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge-active {
+      background: var(--ok-bg);
+      color: var(--primary);
+      border: 1px solid #b7decb;
+    }
+
+    .badge-archived {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid #ebd5a7;
+    }
+
+    .error-box {
+      background: #fdf0f0;
+      border: 1px solid #e5b8b9;
+      color: #9b2226;
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    /* Print Styling: Page 1 Summary (Landscape, Centered, 10pt) + Subsequent Roster (Portrait, Centered, 10pt) */
+    @page {
+      size: landscape;
+      margin: 0.5in;
+    }
+
+    @page roster-pages {
+      size: portrait;
+      margin: 0.5in;
+    }
+
+    @media print {
+      * {
+        box-shadow: none !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #1f2421 !important;
+        padding: 0 !important;
+        margin: 0 auto !important;
+        font-size: 10pt !important;
+        line-height: 1.35 !important;
+      }
+
+      .container {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 auto !important;
+      }
+
+      .btn,
+      .filter-bar,
+      details.roster-accordion summary::after {
+        display: none !important;
+      }
+
+      .summary-section {
+        width: 100% !important;
+        max-width: 9.6in !important;
+        margin: 0 auto !important;
+        break-after: page !important;
+        page-break-after: always !important;
+      }
+
+      .summary-section header,
+      .summary-section .kpi-grid,
+      .summary-section .card {
+        margin-left: auto !important;
+        margin-right: auto !important;
+        margin-bottom: 12px !important;
+        padding: 12px 16px !important;
+        border-color: #999999 !important;
+      }
+
+      .summary-section header h1 {
+        font-size: 13pt !important;
+      }
+
+      .summary-section .kpi-grid {
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 10px !important;
+      }
+
+      .summary-section .kpi-value {
+        font-size: 14pt !important;
+      }
+
+      .summary-section table,
+      .summary-section th,
+      .summary-section td {
+        font-size: 10pt !important;
+        padding: 6px 8px !important;
+      }
+
+      details.roster-accordion {
+        page: roster-pages !important;
+        break-before: page !important;
+        page-break-before: always !important;
+        width: 100% !important;
+        max-width: 7.2in !important;
+        margin: 0 auto !important;
+        border-color: #999999 !important;
+      }
+
+      details.roster-accordion summary {
+        display: block !important;
+        text-align: center !important;
+        font-size: 12pt !important;
+        padding: 10px 14px !important;
+        border-bottom: 1px solid #999999 !important;
+      }
+
+      details.roster-accordion .accordion-body {
+        padding: 12px 14px !important;
+      }
+
+      details.roster-accordion .table-wrap {
+        overflow: visible !important;
+      }
+
+      details.roster-accordion table {
+        width: 100% !important;
+        table-layout: auto !important;
+        font-size: 10pt !important;
+      }
+
+      details.roster-accordion thead {
+        display: table-header-group !important;
+      }
+
+      details.roster-accordion tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      details.roster-accordion th,
+      details.roster-accordion td {
+        font-size: 10pt !important;
+        padding: 5px 6px !important;
+        white-space: normal !important;
+        word-break: break-word !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="summary-section">
+      <header>
+        <div>
+          <h1>National Capital Region Simulation Consortium (NCRSC)</h1>
+          <p>Personnel Headcount Summary &amp; Accreditation Roster (View-Only)</p>
+        </div>
+        <div class="header-actions">
+          <span class="meta-pill" id="lastUpdatedBadge">Last Updated: Loading...</span>
+          <button type="button" class="btn" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </header>
+
+      <div id="errorBox" class="error-box"></div>
+
+      <!-- Top-Level Active Headcount KPIs -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Active Personnel</div>
+          <div class="kpi-value" id="kpiTotal">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Military (Active)</div>
+          <div class="kpi-value" id="kpiMilitary">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Contractor (Active)</div>
+          <div class="kpi-value" id="kpiContractor">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">GS Civilian (Active)</div>
+          <div class="kpi-value" id="kpiGS">0</div>
+        </div>
+      </section>
+
+      <!-- Tallied Summary Table by Site & Employment Type -->
+      <section class="card">
+        <h2>Active Personnel Headcount by Site &amp; Employment Type</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>NCRSC Site</th>
+                <th class="num">Military</th>
+                <th class="num">Contractor</th>
+                <th class="num">GS</th>
+                <th class="num">Site Active Total</th>
+                <th class="num">Archived (Historical)</th>
+              </tr>
+            </thead>
+            <tbody id="summaryTableBody">
+              <tr>
+                <td colspan="6" style="text-align:center; color: var(--muted);">Loading personnel summary...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin: 12px 0 0 0; font-size: 0.82rem; color: var(--muted);">
+          Note: Tallies reflect <strong>Active</strong> personnel assigned across NCRSC consortium sites. Archived records are excluded from active headcounts and retained for historical audit reference.
+        </p>
+      </section>
+    </div>
+
+    <!-- Expandable / Collapsible Full Roster for Leadership & Accreditors -->
+    <details class="roster-accordion" id="rosterAccordion">
+      <summary>Detailed Personnel Roster (<span id="rosterBadgeCount">0</span> Records)</summary>
+      <div class="accordion-body">
+        <div class="filter-bar">
+          <select id="siteFilter">
+            <option value="ALL">All Sites</option>
+            <option value="WRNMMC">WRNMMC</option>
+            <option value="USUHS">USUHS</option>
+            <option value="ATAMMC">ATAMMC</option>
+            <option value="MGMCS">MGMCS</option>
+          </select>
+          <select id="typeFilter">
+            <option value="ALL">All Employment Types</option>
+            <option value="Military">Military</option>
+            <option value="Contractor">Contractor</option>
+            <option value="GS">GS</option>
+          </select>
+          <select id="statusFilter">
+            <option value="Active">Active Personnel Only</option>
+            <option value="ALL">All (Active &amp; Archived)</option>
+            <option value="Archived">Archived Only</option>
+          </select>
+          <input type="text" id="filterSearch" placeholder="Search name, role, title..." />
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Site</th>
+                <th>Name (Last, First)</th>
+                <th>Role</th>
+                <th>Title</th>
+                <th>Start Date (mm/yy)</th>
+                <th>Employment Type</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="rosterTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <script>
+    const SITES = ["WRNMMC", "USUHS", "ATAMMC", "MGMCS"];
+    let allRecords = [];
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function loadPersonnelData() {
+      const errorBox = document.getElementById("errorBox");
+      try {
+        const response = await fetch(`./personnel.json?_=${Date.now()}`, { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status} while loading personnel.json`);
+        }
+
+        const data = await response.json();
+        allRecords = Array.isArray(data.records) ? data.records : [];
+
+        const updatedBadge = document.getElementById("lastUpdatedBadge");
+        if (data.lastUpdated) {
+          const d = new Date(data.lastUpdated);
+          updatedBadge.textContent = `Last Updated: ${d.toLocaleDateString()} ${d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+        } else {
+          updatedBadge.textContent = "Last Updated: Not yet recorded";
+        }
+
+        renderSummaryTable();
+        renderRosterTable();
+      } catch (err) {
+        errorBox.style.display = "block";
+        errorBox.textContent = `Unable to load personnel data: ${err.message}. Ensure personnel.json exists in the repository root.`;
+      }
+    }
+
+    function renderSummaryTable() {
+      const tbody = document.getElementById("summaryTableBody");
+      tbody.innerHTML = "";
+
+      let grandMil = 0;
+      let grandCon = 0;
+      let grandGs = 0;
+      let grandActive = 0;
+      let grandArchived = 0;
+
+      SITES.forEach(site => {
+        const siteRecs = allRecords.filter(r => r.site === site);
+        const activeRecs = siteRecs.filter(r => r.status !== "Archived");
+        const archivedCount = siteRecs.filter(r => r.status === "Archived").length;
+
+        const mil = activeRecs.filter(r => r.employmentType === "Military").length;
+        const con = activeRecs.filter(r => r.employmentType === "Contractor").length;
+        const gs = activeRecs.filter(r => r.employmentType === "GS").length;
+        const siteTotal = activeRecs.length;
+
+        grandMil += mil;
+        grandCon += con;
+        grandGs += gs;
+        grandActive += siteTotal;
+        grandArchived += archivedCount;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${site}</strong></td>
+          <td class="num">${mil}</td>
+          <td class="num">${con}</td>
+          <td class="num">${gs}</td>
+          <td class="num"><strong>${siteTotal}</strong></td>
+          <td class="num" style="color: var(--muted);">${archivedCount}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const totalTr = document.createElement("tr");
+      totalTr.className = "total-row";
+      totalTr.innerHTML = `
+        <td>NCRSC Consortium Total</td>
+        <td class="num">${grandMil}</td>
+        <td class="num">${grandCon}</td>
+        <td class="num">${grandGs}</td>
+        <td class="num">${grandActive}</td>
+        <td class="num">${grandArchived}</td>
+      `;
+      tbody.appendChild(totalTr);
+
+      document.getElementById("kpiTotal").textContent = grandActive;
+      document.getElementById("kpiMilitary").textContent = grandMil;
+      document.getElementById("kpiContractor").textContent = grandCon;
+      document.getElementById("kpiGS").textContent = grandGs;
+    }
+
+    function renderRosterTable() {
+      const siteVal = document.getElementById("siteFilter").value;
+      const typeVal = document.getElementById("typeFilter").value;
+      const statusVal = document.getElementById("statusFilter").value;
+      const query = document.getElementById("filterSearch").value.trim().toLowerCase();
+
+      const filtered = allRecords
+        .filter(r => {
+          const recStatus = r.status === "Archived" ? "Archived" : "Active";
+          if (siteVal !== "ALL" && r.site !== siteVal) return false;
+          if (typeVal !== "ALL" && r.employmentType !== typeVal) return false;
+          if (statusVal !== "ALL" && recStatus !== statusVal) return false;
+          if (query) {
+            const hay = `${r.site} ${r.name} ${r.role} ${r.title} ${r.employmentType}`.toLowerCase();
+            if (!hay.includes(query)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => {
+          const siteCmp = SITES.indexOf(a.site) - SITES.indexOf(b.site);
+          if (siteCmp !== 0) return siteCmp;
+          return (a.name || "").localeCompare(b.name || "");
+        });
+
+      document.getElementById("rosterBadgeCount").textContent = filtered.length;
+      const tbody = document.getElementById("rosterTableBody");
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" style="text-align:center; color: var(--muted); padding: 18px;">
+              No personnel records match the selected filters.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => {
+        const isArchived = r.status === "Archived";
+        return `
+          <tr>
+            <td><strong>${escapeHtml(r.site)}</strong></td>
+            <td>${escapeHtml(r.name || "—")}</td>
+            <td>${escapeHtml(r.role || "—")}</td>
+            <td>${escapeHtml(r.title || "—")}</td>
+            <td>${escapeHtml(r.startDate || "—")}</td>
+            <td>${escapeHtml(r.employmentType || "—")}</td>
+            <td>
+              <span class="badge ${isArchived ? "badge-archived" : "badge-active"}">
+                ${isArchived ? "Archived" : "Active"}
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // Ensure expanded roster prints cleanly even if left collapsed on screen
+    window.addEventListener("beforeprint", () => {
+      const accordion = document.getElementById("rosterAccordion");
+      if (accordion && !accordion.open) {
+        accordion.dataset.wasClosed = "true";
+        accordion.open = true;
+      }
+    });
+
+    window.addEventListener("afterprint", () => {
+      const accordion = document.getElementById("rosterAccordion");
+      if (accordion && accordion.dataset.wasClosed === "true") {
+        accordion.open = false;
+        delete accordion.dataset.wasClosed;
+      }
+    });
+
+    document.getElementById("siteFilter").addEventListener("change", renderRosterTable);
+    document.getElementById("typeFilter").addEventListener("change", renderRosterTable);
+    document.getElementById("statusFilter").addEventListener("change", renderRosterTable);
+    document.getElementById("filterSearch").addEventListener("input", renderRosterTable);
+
+    loadPersonnelData();
+  </script>
+</body>
+</html>
